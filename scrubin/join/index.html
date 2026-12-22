@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a Scrub In duel</title>
+<meta name="apple-itunes-app" content="app-id=6836513760">
+<meta property="og:title" content="You're invited to a Scrub In duel">
+<meta property="og:description" content="Take turns on the same medical crossword. Open Scrub In, tap 2 players, then Join.">
+<style>
+  :root { --ink:#16123A; --soft:#5E5A7A; --violet:#6B2EE8; --bg:#FBF3F5; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#F1EEFF; --soft:#B8B3D6; --violet:#B79BFF; --bg:#14112B; --card:#1E1A3D; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", sans-serif; }
+  main { max-width:480px; margin:0 auto; padding:40px 16px 64px; text-align:center; }
+  .card { background:var(--card); border-radius:24px; padding:28px 20px; box-shadow:0 6px 24px rgba(0,0,0,.06); }
+  h1 { font-size:28px; line-height:1.2; margin:0 0 8px; }
+  .muted { color:var(--soft); }
+  .code { display:inline-block; font-size:48px; font-weight:900; letter-spacing:10px; padding:10px 20px 10px 30px;
+          margin:16px 0 8px; border-radius:20px; border:3px solid var(--violet); }
+  .btn { display:inline-block; margin-top:20px; padding:14px 24px; border-radius:16px; background:var(--violet);
+         color:#fff; font-weight:800; text-decoration:none; }
+  ol { text-align:left; display:inline-block; margin:16px 0 0; padding-left:22px; }
+</style>
+</head>
+<body>
+<main>
+<div class="card">
+  <h1>🩺 You're invited to a duel</h1>
+  <p class="muted">Take turns on the same medical crossword. Highest score wins.</p>
+  <div id="code-box" hidden>
+    <div class="muted">Your match code</div>
+    <div class="code" id="code"></div>
+  </div>
+  <ol>
+    <li>Open <b>Scrub In</b> on your iPhone</li>
+    <li>Tap <b>2 players</b>, then <b>Join</b></li>
+    <li>Enter the code<span id="code-inline"></span></li>
+  </ol>
+  <div><a class="btn" href="https://apps.apple.com/app/id6836513760">Get Scrub In on the App Store</a></div>
+  <p class="muted" style="font-size:14px;margin-top:16px">Matches last 12 hours from when they're created.</p>
+</div>
+</main>
+<script>
+  var m = /[?&]room=([A-Za-z2-9]{4,8})/.exec(location.search);
+  if (m) {
+    var code = m[1].toUpperCase();
+    document.getElementById('code').textContent = code;
+    document.getElementById('code-inline').textContent = ' ' + code;
+    document.getElementById('code-box').hidden = false;
+  }
+</script>
+</body>
+</html>
